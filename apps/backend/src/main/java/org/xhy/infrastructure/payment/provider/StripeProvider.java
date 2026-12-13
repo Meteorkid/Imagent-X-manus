@@ -42,7 +42,7 @@ public class StripeProvider extends PaymentProvider {
     @Value("${payment.stripe.publishable-key:}")
     private String publishableKey;
 
-    @Value("${payment.stripe.webhook-secret:whsec_0B9dRT54GJBF1gldp6IgJsU1z9ccbg2y}")
+    @Value("${payment.stripe.webhook-secret:}")
     private String webhookSecret;
 
     private volatile boolean initialized = false;
@@ -333,8 +333,8 @@ public class StripeProvider extends PaymentProvider {
     private boolean verifyStripeSignature(Map<String, Object> eventData) {
         try {
             if (!StringUtils.hasText(webhookSecret)) {
-                logger.warn("Stripe webhook secret未配置，跳过签名验证");
-                return true;
+                logger.error("Stripe webhook secret未配置，拒绝回调");
+                return false;
             }
 
             String payload = (String) eventData.get("_raw_body");
