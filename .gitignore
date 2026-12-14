@@ -73,3 +73,6 @@ offline-dino/alien-boy-game/
 deploy/
 production/
 .planning/
+
+# 账号口令汇总禁止入库
+ACCOUNTS_AND_PASSWORDS.md
