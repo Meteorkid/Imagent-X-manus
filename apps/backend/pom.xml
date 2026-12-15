@@ -31,7 +31,7 @@
         <!-- LangChain4j 方案 A：上游稳定版（核心模型 SDK） -->
         <langchain4j.stable.version>1.13.0</langchain4j.stable.version>
         <!-- 社区模块（MCP / pgvector / parser）当前仍为 beta 序列 -->
-        <langchain4j.community.version>1.13.0-beta23</langchain4j.community.version>
+        <langchain4j.community.version>1.16.3-beta26</langchain4j.community.version>
         <spotless.version>2.37.0</spotless.version>
         <x-file-storage.version>2.2.0</x-file-storage.version>
         <pdf-box>3.0.2</pdf-box>
